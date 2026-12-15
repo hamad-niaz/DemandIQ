@@ -1,23 +1,28 @@
 # DemandIQ
 ### AI-Powered Demand Forecasting and Inventory Optimization
 
-DemandIQ is an end-to-end machine learning application that predicts product demand for the next 28 days and provides inventory replenishment recommendations.
+DemandIQ is an end-to-end machine learning application that forecasts product demand for the next 28 days and generates inventory replenishment recommendations using historical sales data, product prices, and machine learning.
 
 ## Key Features
-- 28-day demand forecasting using XGBoost.
+
+- 28-day recursive demand forecasting using XGBoost.
 - Historical sales and product price analysis.
 - Automated safety stock calculation.
 - Reorder point and reorder quantity recommendations.
 - FastAPI backend for model inference.
 - Interactive Streamlit dashboard with forecast visualization.
+- Input validation and API error handling.
 
 ## System Architecture
 
-- **Machine Learning:** XGBoost Regressor
-- **Backend:** FastAPI
-- **Frontend:** Streamlit
-- **Data Processing:** Pandas, NumPy
-- **Visualization:** Plotly
+| Component | Technology |
+|---|---|
+| Machine Learning | XGBoost Regressor |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| Data Processing | Pandas, NumPy |
+| Visualization | Plotly |
+| Model Persistence | XGBoost JSON, Joblib |
 
 ## Project Structure
 
@@ -30,12 +35,14 @@ DemandIQ/
 │   └── app.py
 ├── models/
 │   ├── xgboost_model.json
-│   └── feature_columns.pkl
+│   ├── feature_columns.pkl
+│   └── inventory_config.pkl
 ├── data/
 │   ├── product_history.csv
 │   ├── calendar.csv
 │   └── product_prices.csv
 ├── docs/
+│   └── architecture.md
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -46,7 +53,7 @@ DemandIQ/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/hamad-niaz/DemandIQ.git
 cd DemandIQ
 ```
 
@@ -77,36 +84,33 @@ Start the Streamlit dashboard in a separate terminal:
 streamlit run frontend/app.py
 ```
 
-API documentation:
+**API Documentation:** `http://127.0.0.1:8000/docs`
 
-`http://127.0.0.1:8000/docs`
-
-Dashboard:
-
-`http://localhost:8501`
+**Dashboard:** `http://localhost:8501`
 
 ## Machine Learning Model
 
-DemandIQ uses an XGBoost regression model trained on historical product sales, calendar information, lag features, rolling averages, and product prices.
+DemandIQ uses an XGBoost regression model trained on historical product sales, calendar features, lag features, rolling averages, and product prices.
 
-The model generates recursive 28-day demand forecasts.
+The model generates recursive 28-day demand forecasts by using previous predictions to calculate subsequent forecast features.
 
 ## Inventory Optimization
 
-The inventory module calculates:
+The inventory optimization module calculates:
+
 - Safety stock
 - Reorder point
 - Reorder quantity
 - Stock status
 
-Recommendations use predicted demand, current stock, lead time, and historical demand variability.
+Recommendations are based on predicted demand, current stock, lead time, and historical demand variability.
 
 ## Dataset
 
-The project uses data from the **M5 Forecasting dataset**.
+The project uses the **M5 Forecasting dataset** for historical sales, calendar, and product pricing information.
 
 ## Author
 
-Hamad Ullah Niaz
+**Hamad Ullah Niaz**
 
 Robotics and Artificial Intelligence | AI/ML Engineer
